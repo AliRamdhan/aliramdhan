@@ -37,7 +37,7 @@ import {
 } from "react-icons/si";
 
 export const site = {
-  url: "https://aliramdhan.github.io",
+  url: "https://aliramdhan.github.io/aliramdhan/",
   title: "Farhan Ali Ramadhan — Full-stack Software Engineer",
   description:
     "Full-stack Software Engineer in Jakarta with 3+ years shipping production web platforms in B2B SaaS, HRIS and event tech.",
@@ -57,7 +57,7 @@ export const profile = {
   strengths:
     "My strengths are WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with Claude Code and Cursor agents. Previously I worked in global, fast-paced teams across oil & gas, education and UMKM digitalization, including microservices-based systems.",
   languages: ["Indonesian (native)", "English (fluent)"],
-  /** Leave empty to hide the résumé link. Put a PDF in /public and use e.g. "/resume.pdf". */
+  /** Leave empty to hide the résumé link. Put a PDF in /public and use e.g. "/aliramdhan/resume.pdf" (include the basePath). */
   resumeUrl: "",
 };
 

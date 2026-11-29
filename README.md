@@ -1,8 +1,8 @@
-# aliramdhan.github.io
+# aliramdhan
 
 Personal portfolio built with **Next.js 16** (static export), **Tailwind CSS v4 + daisyUI 5**, **Motion** and **Three.js** (via React Three Fiber).
 
-Live: https://aliramdhan.github.io
+Live: https://aliramdhan.github.io/aliramdhan/
 
 ## Edit content
 
