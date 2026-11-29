@@ -44,7 +44,8 @@ export const viewport: Viewport = {
 };
 
 // Applies the saved theme before first paint (no light/dark flash).
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="cosmic"||t==="nebula")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+// Also skips the boot screen for visitors who already saw it this session.
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="cosmic"||t==="nebula")d.setAttribute("data-theme",t)}catch(e){}try{if(sessionStorage.getItem("booted"))d.setAttribute("data-booted","")}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

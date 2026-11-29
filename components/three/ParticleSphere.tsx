@@ -154,10 +154,10 @@ export function ParticleSphere({ reduced }: { reduced: boolean }) {
     }
   });
 
-  // Desktop: sphere sits to the right of the headline. Mobile: centered behind it.
-  const wide = size.width >= 1024;
-  const position: [number, number, number] = wide ? [viewport.width * 0.23, 0, 0] : [0, viewport.height * 0.12, 0];
-  const scale = wide ? 0.85 : Math.min(0.95, viewport.width / 5.2);
+  // Centered wallpaper sphere, shrinking on narrow screens.
+  const wide = size.width >= 768;
+  const position: [number, number, number] = [0, wide ? 0.1 : viewport.height * 0.06, 0];
+  const scale = wide ? 0.9 : Math.min(0.9, viewport.width / 5.4);
   const materialProps = {
     vertexShader,
     fragmentShader,

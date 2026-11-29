@@ -1,258 +1,204 @@
 /**
- * All site content lives here. Edit this file to update the portfolio.
- *
- * NOTE: Everything below is PLACEHOLDER content — replace it with your own
- * role, projects, experience, numbers and links before sharing the site.
+ * All site content lives here (sourced from the CV). Edit this file to update the portfolio.
+ * The phone number is intentionally left out of the public site.
  */
 import type { IconType } from "react-icons";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { LuMail } from "react-icons/lu";
 import {
+  SiAngular,
+  SiBitbucket,
+  SiBootstrap,
+  SiClaude,
+  SiCloudflare,
+  SiCss,
+  SiCursor,
   SiDocker,
-  SiFigma,
-  SiFramer,
+  SiDotnet,
+  SiFlutter,
   SiGit,
   SiGithub,
-  SiGithubactions,
-  SiGo,
   SiGraphql,
-  SiJest,
-  SiLaravel,
-  SiLinux,
+  SiHtml5,
+  SiJavascript,
+  SiKotlin,
+  SiMongodb,
   SiMysql,
   SiNestjs,
   SiNextdotjs,
-  SiNginx,
-  SiNodedotjs,
-  SiPhp,
+  SiOpenjdk,
   SiPostgresql,
-  SiPostman,
-  SiPrisma,
-  SiPython,
   SiReact,
-  SiRedis,
+  SiRust,
+  SiSpringboot,
   SiTailwindcss,
-  SiThreedotjs,
   SiTypescript,
-  SiVitest,
-  SiVuedotjs,
+  SiWhatsapp,
 } from "react-icons/si";
 
 export const site = {
   url: "https://aliramdhan.github.io",
-  title: "Ali Ramdhan — Fullstack Engineer",
+  title: "Farhan Ali Ramadhan — Full-stack Software Engineer",
   description:
-    "Portfolio of Ali Ramdhan, a fullstack engineer building fast, reliable web products from database to pixel.",
+    "Full-stack Software Engineer in Jakarta with 3+ years shipping production web platforms in B2B SaaS, HRIS and event tech.",
 };
 
 export const profile = {
-  name: "Ali Ramdhan",
+  name: "Farhan Ali Ramadhan",
   shortName: "ali",
-  role: "Fullstack Engineer",
-  focus: ["Web Apps", "APIs", "Interactive UI"],
-  headline: "I build web products that feel fast, look sharp, and stay reliable.",
-  intro:
-    "From database schema to the last micro-interaction, I turn fuzzy ideas into shipped software — with clean code, solid tests, and a soft spot for motion and 3D.",
-  location: "Indonesia",
+  role: "Full-stack Software Engineer",
+  location: "Jakarta, Indonesia",
   timezone: "Asia/Jakarta",
   timezoneLabel: "WIB",
   available: true,
-  email: "hello@example.com",
-  /** Leave empty to hide the "Résumé" button. Put the PDF in /public and use e.g. "/resume.pdf". */
+  email: "aliramdhan4551@gmail.com",
+  summary:
+    "Full-stack Software Engineer with 3+ years of experience shipping production web platforms in B2B SaaS, HRIS and event tech. I currently build features end-to-end on two products: an all-in-one business platform (Kotlin/Spring Boot, Rust, Next.js) and an event and HR platform (ASP.NET Core, React, Next.js).",
+  strengths:
+    "My strengths are WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with Claude Code and Cursor agents. Previously I worked in global, fast-paced teams across oil & gas, education and UMKM digitalization, including microservices-based systems.",
+  languages: ["Indonesian (native)", "English (fluent)"],
+  /** Leave empty to hide the résumé link. Put a PDF in /public and use e.g. "/resume.pdf". */
   resumeUrl: "",
 };
 
-export type Social = { label: string; href: string; icon: IconType };
+export type Social = { label: string; handle: string; href: string; icon: IconType };
 
 export const socials: Social[] = [
-  { label: "GitHub", href: "https://github.com/AliRamdhan", icon: SiGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: FaLinkedinIn },
-  { label: "Email", href: `mailto:${profile.email}`, icon: LuMail },
+  { label: "Email", handle: profile.email, href: `mailto:${profile.email}`, icon: LuMail },
+  {
+    label: "LinkedIn",
+    handle: "in/farhan-ali-ramadhan",
+    href: "https://www.linkedin.com/in/farhan-ali-ramadhan-6857b9257",
+    icon: FaLinkedinIn,
+  },
+  { label: "GitHub", handle: "@AliRamdhan", href: "https://github.com/AliRamdhan", icon: SiGithub },
 ];
 
-export const navLinks = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "journey", label: "Journey" },
-  { id: "contact", label: "Contact" },
-] as const;
-
-export const about = {
-  paragraphs: [
-    "I'm a fullstack engineer who enjoys owning a feature end to end — talking to users, shaping the data model, writing the API, and polishing the interface until it feels effortless.",
-    "Lately I've been exploring how motion and real-time 3D can make interfaces more delightful without hurting performance or accessibility.",
-  ],
-  stats: [
-    { value: 4, suffix: "+", label: "Years building for the web" },
-    { value: 25, suffix: "+", label: "Projects shipped" },
-    { value: 120, suffix: "+", label: "API endpoints designed" },
-    { value: 40, suffix: "%", label: "Avg. load-time cut on rewrites" },
-  ],
-};
-
-export const marquee = [
-  "Clean code",
-  "Fast interfaces",
-  "Reliable APIs",
-  "Thoughtful motion",
-  "Accessible by default",
-  "Shipped, not just built",
+export const stats = [
+  { value: "3+", label: "Years shipping production platforms" },
+  { value: "1,200+", label: "Commits & 100+ merged PRs at Connectied" },
+  { value: "65", label: "Live event sites patched in one fix" },
+  { value: "1,000+", label: "Guests per WhatsApp campaign blast" },
 ];
 
 export type Project = {
   title: string;
-  year: number;
-  category: "Web App" | "Backend" | "Open Source";
+  year: string;
+  org: string;
+  kind: "Product" | "Mobile" | "Web" | "Competition";
   summary: string;
+  highlights: string[];
   tags: string[];
-  repo?: string;
-  live?: string;
-  /** Two oklch/hex colors used to paint the card cover. */
   cover: [string, string];
 };
 
-export const projectCategories = ["All", "Web App", "Backend", "Open Source"] as const;
-
 export const projects: Project[] = [
   {
-    title: "Orbit Analytics",
-    year: 2026,
-    category: "Web App",
+    title: "Renr Omni",
+    year: "2025—26",
+    org: "PT Renr Teknologi Bangsa",
+    kind: "Product",
     summary:
-      "Real-time product analytics dashboard with live charts, saved views and role-based sharing for teams.",
-    tags: ["Next.js", "Go", "PostgreSQL", "WebSockets"],
-    repo: "https://github.com/AliRamdhan",
+      "All-in-one business platform: workflow agent, channel, omni chat, commerce, CRM, finance, HR and CMS.",
+    highlights: [
+      "Core Planner: task search & sorting, kanban, Gantt and calendar views, custom fields with workflow automation.",
+      "Commerce rental & manufacturing flows: rental duration, double-booking prevention, BOM, costing, WIP journals.",
+      "Real-time video calls on Cloudflare RealtimeKit; AI agent prompts and agentic workflows for client businesses.",
+      "1,000+ commits, security hardening across modules, and the v2 rewrite in Rust and Next.js.",
+    ],
+    tags: ["Kotlin", "Spring Boot", "Rust", "Next.js", "Cloudflare"],
     cover: ["oklch(55% 0.25 295)", "oklch(70% 0.15 215)"],
   },
   {
-    title: "Kasir Cloud",
-    year: 2025,
-    category: "Web App",
+    title: "Event & HR Platform",
+    year: "2026",
+    org: "PT Connectied Inovasi Digital",
+    kind: "Product",
     summary:
-      "Point-of-sale SaaS for small shops: offline-first checkout, inventory sync and daily sales reports.",
-    tags: ["Laravel", "Vue", "MySQL", "PWA"],
-    repo: "https://github.com/AliRamdhan",
+      "Event tech and internal HRIS: AI omni chat, dynamic WhatsApp RSVP forms, campaign blasts and payroll.",
+    highlights: [
+      "AI agentic flow for omni chat and dynamic WhatsApp RSVP forms that automate guest communication.",
+      "Campaign Blast via Qontak (BSP) and Meta Cloud API: manual & scheduled sends, retries, templates, delivery logs.",
+      "HRIS migrated from Google Sheets to a .NET API with queue, logging and worker-scheduler for accurate payroll.",
+      "Request-metrics middleware to flag N+1 queries and slow requests; duplicate-API-call fix shipped to 65 live sites.",
+    ],
+    tags: ["ASP.NET Core", "React", "Next.js", "Meta Cloud API"],
     cover: ["oklch(65% 0.2 345)", "oklch(60% 0.22 295)"],
   },
   {
-    title: "Trackr API",
-    year: 2025,
-    category: "Backend",
-    summary:
-      "Shipment-tracking API with webhooks, rate limiting and an audit trail, serving thousands of events per minute.",
-    tags: ["NestJS", "Redis", "Docker", "OpenAPI"],
-    repo: "https://github.com/AliRamdhan",
-    cover: ["oklch(60% 0.15 200)", "oklch(45% 0.12 260)"],
-  },
-  {
-    title: "Nebula UI",
-    year: 2024,
-    category: "Open Source",
-    summary:
-      "Themeable React component kit with design tokens, dark mode and full keyboard support.",
-    tags: ["React", "TypeScript", "Tailwind", "Storybook"],
-    repo: "https://github.com/AliRamdhan",
+    title: "Toko Kecil",
+    year: "2025",
+    org: "Toko Kecil Project",
+    kind: "Product",
+    summary: "Business management platform for UMKM to handle inventory, products and sales data.",
+    highlights: [
+      "Mobile-friendly, usability-first design so small businesses can actually adopt it.",
+      "AI-integrated search queries over products and sales.",
+    ],
+    tags: ["Next.js", "TypeScript", "AI search"],
     cover: ["oklch(75% 0.14 180)", "oklch(55% 0.2 280)"],
   },
   {
-    title: "Ledger Sync",
-    year: 2024,
-    category: "Backend",
-    summary:
-      "Background worker that reconciles payment-gateway reports with internal ledgers and flags mismatches.",
-    tags: ["Go", "PostgreSQL", "Cron", "gRPC"],
-    repo: "https://github.com/AliRamdhan",
+    title: "Laduny POS",
+    year: "2025",
+    org: "Laduny Computer",
+    kind: "Web",
+    summary: "Point-of-sale system with master data and real-time transaction processing.",
+    highlights: [
+      "Modules for products, categories and inventory.",
+      "Receipt printing, low-stock notifications and report export.",
+    ],
+    tags: ["Full-stack", "Real-time", "Reporting"],
     cover: ["oklch(70% 0.17 85)", "oklch(55% 0.2 30)"],
   },
   {
-    title: "This Portfolio",
-    year: 2026,
-    category: "Open Source",
-    summary:
-      "The site you're on: a statically exported Next.js app with a custom Three.js particle shader and Motion animations.",
-    tags: ["Next.js", "Three.js", "Motion", "daisyUI"],
-    repo: "https://github.com/AliRamdhan/AliRamdhan.github.io",
-    live: "https://aliramdhan.github.io",
-    cover: ["oklch(50% 0.25 290)", "oklch(78% 0.14 205)"],
-  },
-];
-
-export type StackItem = { name: string; icon: IconType };
-export type StackGroup = { title: string; blurb: string; items: StackItem[] };
-
-export const stack: StackGroup[] = [
-  {
-    title: "Languages",
-    blurb: "What I think in.",
-    items: [
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Go", icon: SiGo },
-      { name: "PHP", icon: SiPhp },
-      { name: "Python", icon: SiPython },
+    title: "Laundry Lab",
+    year: "2023",
+    org: "Laundry Lab",
+    kind: "Mobile",
+    summary: "Mobile laundry platform with real-time order scheduling, tracking and management.",
+    highlights: [
+      "Flutter app shipped to Google Play and the App Store.",
+      "NestJS APIs for payments, order handling and push notifications.",
     ],
+    tags: ["Flutter", "NestJS", "Payments"],
+    cover: ["oklch(60% 0.15 200)", "oklch(45% 0.12 260)"],
   },
   {
-    title: "Frontend",
-    blurb: "Interfaces that feel alive.",
-    items: [
-      { name: "React", icon: SiReact },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Vue", icon: SiVuedotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Motion", icon: SiFramer },
-      { name: "Three.js", icon: SiThreedotjs },
+    title: "Poscare",
+    year: "2023",
+    org: "Poscare",
+    kind: "Web",
+    summary: "Posyandu health app for pregnancy monitoring, growth tracking and visit scheduling.",
+    highlights: [
+      "Cut manual data processing by roughly 30–40% for faster, more accurate services.",
+      "Built with local healthcare workers to fit real field workflows.",
     ],
+    tags: ["Health", "Full-stack", "UX research"],
+    cover: ["oklch(72% 0.15 150)", "oklch(55% 0.13 200)"],
   },
   {
-    title: "Backend & Data",
-    blurb: "APIs and storage that hold up.",
-    items: [
-      { name: "Node.js", icon: SiNodedotjs },
-      { name: "NestJS", icon: SiNestjs },
-      { name: "Laravel", icon: SiLaravel },
-      { name: "GraphQL", icon: SiGraphql },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "MySQL", icon: SiMysql },
-      { name: "Redis", icon: SiRedis },
-      { name: "Prisma", icon: SiPrisma },
+    title: "Tanggap Lab",
+    year: "2023",
+    org: "Gemastik XVI — Finalist",
+    kind: "Competition",
+    summary: "National ICT competition finalist project with a resilient NoSQL data layer.",
+    highlights: [
+      "Designed the MongoDB architecture and built client-server features in React.js.",
     ],
+    tags: ["React", "MongoDB", "JavaScript"],
+    cover: ["oklch(68% 0.2 25)", "oklch(55% 0.22 330)"],
   },
   {
-    title: "DevOps & Tooling",
-    blurb: "Shipping, safely and often.",
-    items: [
-      { name: "Docker", icon: SiDocker },
-      { name: "GitHub Actions", icon: SiGithubactions },
-      { name: "Linux", icon: SiLinux },
-      { name: "Nginx", icon: SiNginx },
-      { name: "Git", icon: SiGit },
-    ],
+    title: "AKAB V 2023",
+    year: "2022",
+    org: "MAN Insan Cendekia Pekalongan",
+    kind: "Web",
+    summary: "Promotional website for a school-hosted event: details, schedules and participants.",
+    highlights: ["Clean, responsive UI so the public could find everything on any device."],
+    tags: ["Web", "Responsive", "UI/UX"],
+    cover: ["oklch(62% 0.18 260)", "oklch(75% 0.12 200)"],
   },
-  {
-    title: "Quality & Design",
-    blurb: "Confidence before every deploy.",
-    items: [
-      { name: "Vitest", icon: SiVitest },
-      { name: "Jest", icon: SiJest },
-      { name: "Postman", icon: SiPostman },
-      { name: "Figma", icon: SiFigma },
-    ],
-  },
-];
-
-/** Shown in the scrolling band under the hero. */
-export const marqueeTech: StackItem[] = [
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "React", icon: SiReact },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "Go", icon: SiGo },
-  { name: "Laravel", icon: SiLaravel },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Redis", icon: SiRedis },
-  { name: "Docker", icon: SiDocker },
-  { name: "Three.js", icon: SiThreedotjs },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
 ];
 
 export type Role = {
@@ -265,57 +211,219 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    period: "2024 — Present",
-    title: "Fullstack Engineer",
-    company: "Acme Labs",
-    location: "Remote",
+    period: "Jan 2026 — Present",
+    title: "Fullstack Developer",
+    company: "PT Connectied Inovasi Digital",
+    location: "Jakarta",
     highlights: [
-      "Lead development of the customer dashboard used by 10k+ monthly users.",
-      "Cut median page load from 3.1s to 1.4s by moving heavy views to streaming and edge caching.",
-      "Introduced typed API contracts and CI checks that halved production regressions.",
+      "Built an AI agentic flow for omni chat and dynamic WhatsApp RSVP forms to automate guest communication.",
+      "Developed the internal HRIS end-to-end, migrating it from Google Sheets to a .NET API with queue, logging and worker-scheduler — making overtime and payroll calculations more accurate.",
+      "Handled WhatsApp via BSP (Qontak Mekari) and direct Meta Cloud API: Campaign Blast with scheduled sends, retries, templates and delivery logs for 1,000+ guests per campaign.",
+      "Added request-metrics middleware to flag N+1 queries and slow requests, patched a duplicate-API-call fix to 65 live event sites, and delivered 1,200+ commits and 100+ merged PRs across 6 repositories.",
     ],
   },
   {
-    period: "2022 — 2024",
-    title: "Backend Developer",
-    company: "Northwind Studio",
-    location: "Jakarta, Indonesia",
+    period: "Oct 2025 — Nov 2026",
+    title: "Fullstack Developer",
+    company: "PT Renr Teknologi Bangsa",
+    location: "Jakarta",
     highlights: [
-      "Designed REST and GraphQL APIs for e-commerce and logistics clients.",
-      "Built a queue-based notification service handling 1M+ messages per day.",
-      "Mentored two junior developers through code reviews and pairing.",
+      "Maintained and developed features across all modules of Renr Omni: workflow agent, channel, omni chat, commerce, CRM, finance, HR and CMS.",
+      "Set up AI agent prompts and agentic workflows for client businesses to automate daily operations.",
+      "Built core Planner features: task search and sorting, kanban, Gantt and calendar views, custom fields with workflow automation.",
+      "Built rental and manufacturing flows in Commerce and real-time video calls on Cloudflare RealtimeKit.",
+      "Delivered 1,000+ commits, improved security across modules, and contributed to the v2 rewrite using Rust and Next.js.",
     ],
   },
   {
-    period: "2021 — 2022",
-    title: "Freelance Web Developer",
-    company: "Self-employed",
+    period: "Jul 2025 — Sep 2025",
+    title: "Web Developer",
+    company: "Arvindo Indonesia",
+    location: "Jakarta",
+    highlights: [
+      "Designed scalable systems with cross-functional teams.",
+      "Optimized UI/UX with fully responsive design and multilingual support.",
+      "Kept security and performance up through unit testing, logging and CI/CD.",
+    ],
+  },
+  {
+    period: "Jan 2025 — Jul 2025",
+    title: "Fullstack Developer",
+    company: "Laduny Computer & Toko Kecil Project",
     location: "Indonesia",
     highlights: [
-      "Delivered 10+ websites and internal tools for local businesses.",
-      "Handled everything from requirements and design to deployment and support.",
+      "Built a UMKM business management platform for inventory, products and sales, with AI-integrated search.",
+      "Implemented POS master data, real-time transactions, receipt printing, low-stock alerts and report export.",
     ],
   },
   {
-    period: "2017 — 2021",
-    title: "B.Sc. Informatics",
-    company: "University (placeholder)",
+    period: "Apr 2024 — Apr 2025",
+    title: "Java Developer",
+    company: "FPT Software",
+    location: "Jakarta",
+    highlights: [
+      "Designed scalable systems with cross-functional teams in the oil & gas domain.",
+      "Deployed to multiple regional offices (Sumatra, Papua, Jakarta and more) with smooth integration.",
+      "Maintained security and performance through unit testing, logging and CI/CD.",
+    ],
+  },
+  {
+    period: "Jan 2024 — Oct 2024",
+    title: "Mentor Code",
+    company: "Timedoor Academy",
+    location: "Bekasi",
+    highlights: [
+      "Taught coding fundamentals with Scratch, Construct and web tools, from beginner to intermediate.",
+      "Tracked each student's progress with weekly, actionable reports.",
+    ],
+  },
+  {
+    period: "Jan 2023 — Sep 2023",
+    title: "Software Developer",
+    company: "Laundry Lab",
+    location: "Bekasi",
+    highlights: [
+      "Launched a Flutter laundry app with real-time scheduling, tracking and management.",
+      "Integrated NestJS APIs for payments, orders and push notifications; maintained Play Store and App Store releases.",
+    ],
+  },
+  {
+    period: "Jun 2023 — Sep 2023",
+    title: "Java Developer (Internship)",
+    company: "FPT Software",
+    location: "Jakarta",
+    highlights: [
+      "Built a Java system with Thymeleaf, Spring Boot, Angular and Spring Security.",
+      "Wrote clean code and unit tests for functionality and security.",
+    ],
+  },
+  {
+    period: "Jul 2023 — Aug 2023",
+    title: "Fullstack Developer",
+    company: "Poscare",
     location: "Indonesia",
-    highlights: ["Final project: a real-time attendance system using QR codes and WebSockets."],
+    highlights: [
+      "Built pregnancy monitoring, growth tracking and visit scheduling for Posyandu workflows.",
+      "Reduced manual tasks by roughly 30–40%.",
+    ],
+  },
+  {
+    period: "Jan 2023 — May 2023",
+    title: "Fullstack Developer",
+    company: "BetrBeta",
+    location: "Singapore",
+    highlights: [
+      "Built responsive React UIs for better engagement.",
+      "Refactored legacy code, improving load speed by roughly 10–20%.",
+    ],
+  },
+  {
+    period: "Oct 2022 — Dec 2022",
+    title: "Web Developer",
+    company: "AKAB V Event",
+    location: "Pekalongan",
+    highlights: ["Built the promotional website for AKAB V 2023 with clean, responsive UI."],
   },
 ];
 
-export const approach = [
+export type StackItem = { name: string; icon?: IconType };
+export type StackGroup = { title: string; items: StackItem[] };
+
+export const stack: StackGroup[] = [
   {
-    title: "Understand first",
-    body: "I start with the people and the problem, not the stack. Clear goals make every later decision easier.",
+    title: "Languages",
+    items: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "Kotlin", icon: SiKotlin },
+      { name: "Java", icon: SiOpenjdk },
+      { name: "C#", icon: SiDotnet },
+      { name: "Rust", icon: SiRust },
+      { name: "HTML5", icon: SiHtml5 },
+      { name: "CSS", icon: SiCss },
+    ],
   },
   {
-    title: "Ship small, ship often",
-    body: "Thin vertical slices, feature flags and CI keep momentum high and risk low — feedback beats guesswork.",
+    title: "Frameworks",
+    items: [
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Spring Boot", icon: SiSpringboot },
+      { name: "ASP.NET Core", icon: SiDotnet },
+      { name: "axum (Rust)", icon: SiRust },
+      { name: "GraphQL", icon: SiGraphql },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "Flutter", icon: SiFlutter },
+      { name: "Angular", icon: SiAngular },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Bootstrap", icon: SiBootstrap },
+    ],
   },
   {
-    title: "Own it end to end",
-    body: "Schema, API, UI, tests, monitoring. I care about how it runs in production, not just how it demos.",
+    title: "Databases",
+    items: [
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MySQL", icon: SiMysql },
+      { name: "SQL Server", icon: SiDotnet },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "IndexedDB" },
+    ],
   },
+  {
+    title: "Cloud & Tools",
+    items: [
+      { name: "Docker", icon: SiDocker },
+      { name: "Cloudflare R2 & RealtimeKit", icon: SiCloudflare },
+      { name: "WhatsApp / Meta Cloud API", icon: SiWhatsapp },
+      { name: "Git", icon: SiGit },
+      { name: "GitHub", icon: SiGithub },
+      { name: "Bitbucket", icon: SiBitbucket },
+      { name: "Claude Code", icon: SiClaude },
+      { name: "Cursor agents", icon: SiCursor },
+    ],
+  },
+  {
+    title: "Soft skills",
+    items: [
+      { name: "Leadership" },
+      { name: "Time management" },
+      { name: "Communication" },
+      { name: "Teamwork" },
+      { name: "Problem solving" },
+    ],
+  },
+];
+
+export const education = [
+  {
+    period: "Aug 2022 — Aug 2025",
+    school: "President University",
+    location: "Bekasi, West Java",
+    degree: "Bachelor · GPA 3.81 / 4.00",
+    notes: [
+      "Jababeka Scholarship Awardee — merit-based scholarship covering up to 75% of tuition.",
+      "Represented the university at GEMASTIK (Software Development).",
+    ],
+  },
+  {
+    period: "Jul 2019 — Jul 2022",
+    school: "MAN Insan Cendekia Pekalongan",
+    location: "Pekalongan, Central Java",
+    degree: "Senior High School · Natural Science",
+    notes: ["National Top 20 finalist, Madrasah Robotics Competition (line follower robot)."],
+  },
+];
+
+export const organisation = {
+  period: "Nov 2023 — Jun 2024",
+  title: "MOC — Web Developer",
+  org: "President University Student Board (PUSB)",
+  body: "Built and maintained the PUSB website: frontend, design, bug fixing, data collection and management.",
+};
+
+export const achievements = [
+  { year: "2025", title: "Use Generative AI as Your Thought Partner — Course Certificate" },
+  { year: "2023", title: "Finalist, Gemastik XVI National ICT Competition (Tanggap Lab)" },
+  { year: "2023", title: "Top 20, Setsail BizAccel Business Plan Competition" },
+  { year: "2022", title: "Participant, UI/UX Design Competition" },
 ];
