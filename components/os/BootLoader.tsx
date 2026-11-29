@@ -1,22 +1,15 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
+import { animate, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { profile, projects } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
 import { useOS } from "./os-store";
 
 const BOOT_KEY = "booted";
-// Cards drop in as the counter passes each threshold.
-const CARDS = projects.slice(0, 6).map((p, i) => ({
-  ...p,
-  at: 12 + i * 15,
-  rotate: [-5, 3, -2, 6, -4, 2][i],
-  offset: [-40, 30, -10, 55, -60, 15][i],
-}));
 
 /**
- * Boot screen: paper-white panel, name on the left, 000→100 counter in the middle,
- * project cards stacking up, then a wipe reveals the desktop. Shown once per session.
+ * Boot screen: paper-white panel, title on the left, 000→100 counter in the middle,
+ * then a wipe reveals the desktop. Shown once per session.
  */
 export function BootLoader() {
   const { setBooted } = useOS();
@@ -89,7 +82,7 @@ export function BootLoader() {
           animate={phase === "exit" ? { y: -10, opacity: 0 } : undefined}
           className="w-1/2 truncate pr-4"
         >
-          {profile.name}
+          Software Developer
         </motion.span>
         <motion.span
           animate={phase === "exit" ? { y: -10, opacity: 0 } : undefined}
@@ -107,29 +100,6 @@ export function BootLoader() {
       <p className="absolute bottom-5 left-5 font-mono text-[10px] tracking-widest text-black/40 uppercase md:left-6">
         Click to skip
       </p>
-
-      <div className="pointer-events-none absolute bottom-[-2rem] left-1/2 h-[42vh] w-[min(26rem,80vw)] -translate-x-1/2">
-        <AnimatePresence>
-          {CARDS.filter((c) => count >= c.at).map((c, i) => (
-            <motion.figure
-              key={c.title}
-              initial={{ opacity: 0, y: 24, rotate: c.rotate }}
-              animate={{ opacity: 1, y: 0, rotate: c.rotate }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              style={{ x: c.offset, zIndex: i }}
-              className="absolute inset-x-0 bottom-0 mx-auto h-44 grayscale w-[min(20rem,70vw)] overflow-hidden rounded-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]"
-            >
-              <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(135deg, ${c.cover[0]}, ${c.cover[1]})` }} />
-              <div className="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" />
-              <figcaption className="absolute inset-x-4 top-3 flex justify-between font-mono text-[10px] text-white/85">
-                <span>N°{String(i + 1).padStart(3, "0")}</span>
-                <span>{c.year}</span>
-              </figcaption>
-              <p className="absolute bottom-3 left-4 font-display text-2xl font-bold text-white">{c.title}</p>
-            </motion.figure>
-          ))}
-        </AnimatePresence>
-      </div>
     </motion.div>
   );
 }
