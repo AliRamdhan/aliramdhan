@@ -4,11 +4,11 @@
 
 [Portfolio](https://aliramdhan.github.io) · [CV](https://aliramdhan.github.io/cv/) · [LinkedIn](https://www.linkedin.com/in/farhan-ali-ramadhan-6857b9257) · [GitHub](https://github.com/AliRamdhan) · [aliramdhan4551@gmail.com](mailto:aliramdhan4551@gmail.com)
 
-Full-stack Software Engineer with 3+ years of experience shipping production web platforms in B2B SaaS, HRIS and event tech. I currently build features end-to-end on two products: an all-in-one business platform (Kotlin/Spring Boot, Rust, Next.js) and an event and HR platform (ASP.NET Core, React, Next.js).
+Full-stack Software Engineer with 5+ years of experience shipping production web platforms in B2B SaaS, HRIS and event tech, with AI built into both the products and the way they ship. End-to-end feature delivery on an all-in-one business platform and an event and HR platform, from AI agentic workflows and AI omni chat to commerce, CRM and payroll.
 
-My strengths are WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with Claude Code and Cursor agents. Previously I worked in global, fast-paced teams across oil & gas, education and UMKM digitalization, including microservices-based systems.
+Strengths in AI agent and WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with coding agents. Background in global, fast-paced teams across oil & gas, education and UMKM digitalization (including AI-integrated search), plus microservices-based systems.
 
-| 3+ | 1,200+ | 65 | 1,000+ |
+| 5+ | 1,200+ | 65 | 1,000+ |
 | :-: | :-: | :-: | :-: |
 | Years shipping production platforms | Commits & 100+ merged PRs at Connectied | Live event sites patched in one fix | Guests per WhatsApp campaign blast |
 

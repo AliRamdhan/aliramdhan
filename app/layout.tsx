@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 
 const TITLE = "Farhan Ali Ramadhan — Full-stack Software Engineer";
 const DESCRIPTION =
-  "Full-stack Software Engineer in Jakarta with 3+ years shipping production web platforms in B2B SaaS, HRIS and event tech.";
+  "Full-stack Software Engineer in Jakarta with 5+ years shipping production web platforms in B2B SaaS, HRIS and event tech, with AI at the core.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aliramdhan.github.io"),

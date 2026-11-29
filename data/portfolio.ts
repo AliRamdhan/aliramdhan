@@ -40,7 +40,7 @@ export const site = {
   url: "https://aliramdhan.github.io",
   title: "Farhan Ali Ramadhan — Full-stack Software Engineer",
   description:
-    "Full-stack Software Engineer in Jakarta with 3+ years shipping production web platforms in B2B SaaS, HRIS and event tech.",
+    "Full-stack Software Engineer in Jakarta with 5+ years shipping production web platforms in B2B SaaS, HRIS and event tech, with AI at the core.",
 };
 
 export const profile = {
@@ -53,9 +53,9 @@ export const profile = {
   available: true,
   email: "aliramdhan4551@gmail.com",
   summary:
-    "Full-stack Software Engineer with 3+ years of experience shipping production web platforms in B2B SaaS, HRIS and event tech. I currently build features end-to-end on two products: an all-in-one business platform (Kotlin/Spring Boot, Rust, Next.js) and an event and HR platform (ASP.NET Core, React, Next.js).",
+    "Full-stack Software Engineer with 5+ years of experience shipping production web platforms in B2B SaaS, HRIS and event tech, with AI built into both the products and the way they ship. End-to-end feature delivery on an all-in-one business platform and an event and HR platform, from AI agentic workflows and AI omni chat to commerce, CRM and payroll.",
   strengths:
-    "My strengths are WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with Claude Code and Cursor agents. Previously I worked in global, fast-paced teams across oil & gas, education and UMKM digitalization, including microservices-based systems.",
+    "Strengths in AI agent and WhatsApp/Meta API integrations, query and page performance, and AI-assisted delivery with coding agents. Background in global, fast-paced teams across oil & gas, education and UMKM digitalization (including AI-integrated search), plus microservices-based systems.",
   languages: ["Indonesian (native)", "English (fluent)"],
   /** Leave empty to hide the résumé link. Put a PDF in /public and use e.g. "/resume.pdf". */
   resumeUrl: "",
@@ -75,8 +75,8 @@ export const socials: Social[] = [
 ];
 
 export const stats = [
-  { value: "3+", label: "Years shipping production platforms" },
-  { value: "1,200+", label: "Commits & 100+ merged PRs at Connectied" },
+  { value: "5+", label: "Years shipping production platforms" },
+  { value: "5,000+", label: "Commits & 100+ merged PRs on platforms" },
   { value: "65", label: "Live event sites patched in one fix" },
   { value: "1,000+", label: "Guests per WhatsApp campaign blast" },
 ];
@@ -101,9 +101,9 @@ export const projects: Project[] = [
     summary:
       "All-in-one business platform: workflow agent, channel, omni chat, commerce, CRM, finance, HR and CMS.",
     highlights: [
+      "AI agent prompts and agentic workflows for client businesses; Real-time video calls on Cloudflare RealtimeKit.",
       "Core Planner: task search & sorting, kanban, Gantt and calendar views, custom fields with workflow automation.",
       "Commerce rental & manufacturing flows: rental duration, double-booking prevention, BOM, costing, WIP journals.",
-      "Real-time video calls on Cloudflare RealtimeKit; AI agent prompts and agentic workflows for client businesses.",
       "1,000+ commits, security hardening across modules, and the v2 rewrite in Rust and Next.js.",
     ],
     tags: ["Kotlin", "Spring Boot", "Rust", "Next.js", "Cloudflare"],
