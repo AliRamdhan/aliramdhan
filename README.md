@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# aliramdhan.github.io
 
-## Getting Started
+Personal portfolio built with **Next.js 16** (static export), **Tailwind CSS v4 + daisyUI 5**, **Motion** and **Three.js** (via React Three Fiber).
 
-First, run the development server:
+Live: https://aliramdhan.github.io
+
+## Edit content
+
+All text, projects, experience, stack and links live in **`data/portfolio.ts`**. The current content is placeholder — replace it with your own.
+To add a résumé, put the PDF in `public/` and set `profile.resumeUrl` (e.g. `"/resume.pdf"`).
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm lint
+pnpm build   # static site in ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/` — layout (fonts, metadata, theme script), page, 404
+- `components/sections/` — Hero, About, Projects, Stack, Experience, Approach, Contact
+- `components/three/` — hero particle sphere (custom shader) and starfield
+- `components/ui/`, `components/layout/` — reusable bits, navbar, footer
+- `app/globals.css` — daisyUI themes `cosmic` (dark) and `nebula` (light)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `./out` to GitHub Pages.
+One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
