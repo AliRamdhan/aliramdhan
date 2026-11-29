@@ -10,7 +10,7 @@ const BOOT_KEY = "booted";
 const CARDS = projects.slice(0, 6).map((p, i) => ({
   ...p,
   at: 12 + i * 15,
-  rotate: [-9, 6, -4, 11, -7, 3][i],
+  rotate: [-5, 3, -2, 6, -4, 2][i],
   offset: [-40, 30, -10, 55, -60, 15][i],
 }));
 
@@ -80,19 +80,19 @@ export function BootLoader() {
       onClick={() => skipRef.current()}
       initial={{ clipPath: "inset(0 0 0% 0)" }}
       animate={phase === "exit" ? { clipPath: "inset(0 0 100% 0)" } : undefined}
-      transition={{ duration: reduce ? 0.2 : 1, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: reduce ? 0.2 : 0.8, ease: [0.76, 0, 0.24, 1] }}
       onAnimationComplete={() => phase === "exit" && finish()}
       className="fixed inset-0 z-[200] cursor-crosshair overflow-hidden bg-[#f3f2ee] text-[#111] select-none"
     >
       <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-baseline px-5 text-sm font-bold tracking-tight uppercase md:px-6 md:text-base">
         <motion.span
-          animate={phase === "exit" ? { y: -30, opacity: 0 } : undefined}
+          animate={phase === "exit" ? { y: -10, opacity: 0 } : undefined}
           className="w-1/2 truncate pr-4"
         >
           {profile.name}
         </motion.span>
         <motion.span
-          animate={phase === "exit" ? { y: -30, opacity: 0 } : undefined}
+          animate={phase === "exit" ? { y: -10, opacity: 0 } : undefined}
           transition={{ delay: 0.04 }}
           className="font-mono tabular-nums"
         >
@@ -113,11 +113,11 @@ export function BootLoader() {
           {CARDS.filter((c) => count >= c.at).map((c, i) => (
             <motion.figure
               key={c.title}
-              initial={{ opacity: 0, y: 80, rotate: c.rotate * 1.6, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, rotate: c.rotate, scale: 1 }}
-              transition={{ type: "spring", stiffness: 140, damping: 18 }}
+              initial={{ opacity: 0, y: 24, rotate: c.rotate }}
+              animate={{ opacity: 1, y: 0, rotate: c.rotate }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
               style={{ x: c.offset, zIndex: i }}
-              className="absolute inset-x-0 bottom-0 mx-auto h-44 w-[min(20rem,70vw)] overflow-hidden rounded-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]"
+              className="absolute inset-x-0 bottom-0 mx-auto h-44 grayscale w-[min(20rem,70vw)] overflow-hidden rounded-md shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]"
             >
               <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(135deg, ${c.cover[0]}, ${c.cover[1]})` }} />
               <div className="bg-grid absolute inset-0 opacity-30 mix-blend-overlay" />

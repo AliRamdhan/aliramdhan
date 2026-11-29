@@ -18,9 +18,9 @@ export function DesktopIcons() {
         return (
           <motion.li
             key={id}
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={booted ? { opacity: 1, y: 0 } : undefined}
-            transition={{ delay: 0.15 + i * 0.05, type: "spring", stiffness: 300, damping: 24 }}
+            transition={{ delay: 0.1 + i * 0.03, duration: 0.3, ease: "easeOut" }}
           >
             <button
               type="button"
@@ -28,7 +28,7 @@ export function DesktopIcons() {
               className="group flex w-20 flex-col items-center gap-1.5 rounded-xl p-2 transition-colors hover:bg-base-content/10 focus-visible:bg-base-content/10"
             >
               <span
-                className={`flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform group-hover:-translate-y-0.5 group-active:scale-95 ${app.tint}`}
+                className={`flex size-14 items-center justify-center rounded-2xl bg-base-content text-base-100 transition-transform group-hover:-translate-y-0.5 group-active:scale-95`}
               >
                 <Icon className="size-6" aria-hidden />
               </span>

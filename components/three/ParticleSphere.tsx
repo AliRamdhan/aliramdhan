@@ -25,7 +25,7 @@ const vertexShader = /* glsl */ `
     vec3 p = position;
     // Organic "breathing": layered sine waves displace points along their normal.
     float wave = sin(p.x * 1.7 + uTime * 0.9) * sin(p.y * 1.9 + uTime * 0.7) * sin(p.z * 1.5 + uTime * 0.8);
-    p *= 1.0 + 0.09 * wave + 0.025 * sin(uTime * 1.2 + aRandom * 6.2831);
+    p *= 1.0 + 0.03 * wave + 0.01 * sin(uTime * 1.2 + aRandom * 6.2831);
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
@@ -35,7 +35,7 @@ const vertexShader = /* glsl */ `
     vColor = mix(uColorA, uColorB, t);
     vColor = mix(vColor, uColorC, smoothstep(0.92, 1.0, aRandom));
     // Points facing the camera are brighter than the far side.
-    vAlpha = mix(0.18, 1.0, smoothstep(-8.0, -4.2, mv.z));
+    vAlpha = mix(0.12, 0.75, smoothstep(-8.0, -4.2, mv.z));
   }
 `;
 
@@ -52,8 +52,8 @@ const fragmentShader = /* glsl */ `
 `;
 
 const PALETTES = {
-  cosmic: { a: "#8b5cf6", b: "#22d3ee", c: "#f472b6", blending: THREE.AdditiveBlending },
-  nebula: { a: "#6d28d9", b: "#0e7490", c: "#db2777", blending: THREE.NormalBlending },
+  cosmic: { a: "#9a9a9a", b: "#f2f2f2", c: "#ffffff", blending: THREE.AdditiveBlending },
+  nebula: { a: "#5a5a5a", b: "#111111", c: "#000000", blending: THREE.NormalBlending },
 } as const;
 
 function buildSphere(count: number, radius: number) {
@@ -111,7 +111,7 @@ export function ParticleSphere({ reduced }: { reduced: boolean }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uSize: { value: 30 },
+      uSize: { value: 20 },
       uPixelRatio: { value: dpr },
       uColorA: { value: new THREE.Color(palette.a) },
       uColorB: { value: new THREE.Color(palette.b) },
@@ -145,19 +145,19 @@ export function ParticleSphere({ reduced }: { reduced: boolean }) {
     if (reduced) return;
     const material = materialRef.current;
     if (material) material.uniforms.uTime.value = state.clock.elapsedTime;
-    if (sphereRef.current) sphereRef.current.rotation.y += delta * 0.07;
-    if (ringRef.current) ringRef.current.rotation.y -= delta * 0.05;
+    if (sphereRef.current) sphereRef.current.rotation.y += delta * 0.03;
+    if (ringRef.current) ringRef.current.rotation.y -= delta * 0.02;
     const tilt = tiltRef.current;
     if (tilt) {
-      tilt.rotation.x = THREE.MathUtils.damp(tilt.rotation.x, pointer.current.y * 0.35, 2.5, delta);
-      tilt.rotation.y = THREE.MathUtils.damp(tilt.rotation.y, pointer.current.x * 0.5, 2.5, delta);
+      tilt.rotation.x = THREE.MathUtils.damp(tilt.rotation.x, pointer.current.y * 0.12, 1.5, delta);
+      tilt.rotation.y = THREE.MathUtils.damp(tilt.rotation.y, pointer.current.x * 0.18, 1.5, delta);
     }
   });
 
   // Centered wallpaper sphere, shrinking on narrow screens.
   const wide = size.width >= 768;
   const position: [number, number, number] = [0, wide ? 0.1 : viewport.height * 0.06, 0];
-  const scale = wide ? 0.9 : Math.min(0.9, viewport.width / 5.4);
+  const scale = wide ? 0.62 : Math.min(0.62, viewport.width / 7);
   const materialProps = {
     vertexShader,
     fragmentShader,

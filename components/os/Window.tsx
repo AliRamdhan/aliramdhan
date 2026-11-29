@@ -42,14 +42,14 @@ export function Window({ win, constraintsRef }: WindowProps) {
       dragElastic={0.04}
       dragConstraints={constraintsRef}
       onPointerDown={() => focus(id)}
-      initial={{ opacity: 0, scale: 0.92, filter: "blur(6px)" }}
+      initial={{ opacity: 0, scale: 0.98 }}
       animate={
         win.minimized
-          ? { opacity: 0, scale: 0.4, filter: "blur(6px)" }
-          : { opacity: 1, scale: 1, filter: "blur(0px)" }
+          ? { opacity: 0, scale: 0.96 }
+          : { opacity: 1, scale: 1 }
       }
-      exit={{ opacity: 0, scale: 0.92, filter: "blur(6px)" }}
-      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+      exit={{ opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       style={{
         x,
         y,
@@ -66,7 +66,7 @@ export function Window({ win, constraintsRef }: WindowProps) {
       }}
       className={`window-panel absolute flex flex-col overflow-hidden rounded-box ${
         full ? "inset-x-2 top-2 bottom-24 md:inset-x-3" : ""
-      } ${win.minimized ? "pointer-events-none" : "pointer-events-auto"} ${active ? "shadow-2xl shadow-black/40" : "shadow-xl shadow-black/20"}`}
+      } ${win.minimized ? "pointer-events-none" : "pointer-events-auto"} ${active ? "shadow-xl shadow-black/30" : "shadow-lg shadow-black/15"}`}
     >
       <header
         onPointerDown={(e) => !full && controls.start(e)}
@@ -80,7 +80,7 @@ export function Window({ win, constraintsRef }: WindowProps) {
             type="button"
             onClick={() => close(id)}
             aria-label={`Close ${app.title}`}
-            className="flex size-3.5 items-center justify-center rounded-full bg-[#ff5f57] text-black/60"
+            className="flex size-3.5 items-center justify-center rounded-full bg-base-content/25 text-base-content"
           >
             <LuX className="size-2.5 opacity-0 group-hover/lights:opacity-100" aria-hidden />
           </button>
@@ -88,7 +88,7 @@ export function Window({ win, constraintsRef }: WindowProps) {
             type="button"
             onClick={() => minimize(id)}
             aria-label={`Minimize ${app.title}`}
-            className="flex size-3.5 items-center justify-center rounded-full bg-[#febc2e] text-black/60"
+            className="flex size-3.5 items-center justify-center rounded-full bg-base-content/25 text-base-content"
           >
             <LuMinus className="size-2.5 opacity-0 group-hover/lights:opacity-100" aria-hidden />
           </button>
@@ -97,7 +97,7 @@ export function Window({ win, constraintsRef }: WindowProps) {
               type="button"
               onClick={() => toggleMax(id)}
               aria-label={`${win.maximized ? "Restore" : "Maximize"} ${app.title}`}
-              className="flex size-3.5 items-center justify-center rounded-full bg-[#28c840] text-black/60"
+              className="flex size-3.5 items-center justify-center rounded-full bg-base-content/25 text-base-content"
             >
               <LuMaximize2 className="size-2 opacity-0 group-hover/lights:opacity-100" aria-hidden />
             </button>

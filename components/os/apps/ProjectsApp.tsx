@@ -21,11 +21,11 @@ export function ProjectsApp() {
                 onClick={() => setSelected(i)}
                 aria-expanded={active}
                 className={`group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-3 px-5 py-3.5 text-left transition-colors ${
-                  active ? "bg-primary/10" : "hover:bg-base-content/5"
+                  active ? "bg-base-content/10" : "hover:bg-base-content/5"
                 }`}
               >
                 <span className="font-mono text-[11px] text-base-content/45">{num(i)}</span>
-                <span className={`truncate font-display font-semibold ${active ? "text-primary" : ""}`}>{p.title}</span>
+                <span className={`truncate font-display font-semibold ${active ? "underline underline-offset-4" : ""}`}>{p.title}</span>
                 <span className="font-mono text-[11px] text-base-content/45">{p.year}</span>
                 <span />
                 <span className="col-span-2 truncate text-xs text-base-content/55">
@@ -54,10 +54,10 @@ export function ProjectsApp() {
         <AnimatePresence mode="wait">
           <motion.div
             key={selected}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
             <ProjectDetail project={projects[selected]} index={selected} />
           </motion.div>
@@ -72,7 +72,7 @@ function ProjectDetail({ project, index }: { project: Project; index: number }) 
   return (
     <article className="p-5 @2xl:p-7">
       <div
-        className="relative mb-6 h-40 overflow-hidden rounded-box @2xl:h-52"
+        className="relative mb-6 h-40 overflow-hidden rounded-box grayscale @2xl:h-52"
         style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
       >
         <div aria-hidden className="bg-grid absolute inset-0 opacity-40 mix-blend-overlay" />

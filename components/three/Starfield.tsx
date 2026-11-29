@@ -34,18 +34,18 @@ export function Starfield({ reduced }: { reduced: boolean }) {
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((_, delta) => {
-    if (!reduced && ref.current) ref.current.rotation.y += delta * 0.01;
+    if (!reduced && ref.current) ref.current.rotation.y += delta * 0.004;
   });
 
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        size={0.05}
+        size={0.035}
         sizeAttenuation
         transparent
         depthWrite={false}
-        color={light ? "#4c1d95" : "#c4b5fd"}
-        opacity={light ? 0.35 : 0.75}
+        color={light ? "#000000" : "#ffffff"}
+        opacity={light ? 0.2 : 0.35}
       />
     </points>
   );

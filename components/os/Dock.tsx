@@ -9,7 +9,7 @@ import { appOrder, apps } from "./apps";
 import { type AppId, useOS } from "./os-store";
 
 const BASE = 46;
-const MAX = 72;
+const MAX = 54;
 
 export function Dock() {
   const { windows, activeId, open, minimize } = useOS();
@@ -75,7 +75,7 @@ function DockItem({
     const rect = ref.current?.getBoundingClientRect();
     return rect ? v - (rect.left + rect.width / 2) : Infinity;
   });
-  const size = useSpring(useTransform(distance, [-140, 0, 140], [BASE, MAX, BASE]), {
+  const size = useSpring(useTransform(distance, [-110, 0, 110], [BASE, MAX, BASE]), {
     stiffness: 400,
     damping: 28,
     mass: 0.2,
@@ -91,8 +91,8 @@ function DockItem({
         onClick={onClick}
         aria-label={`Open ${app.title}`}
         style={{ width: size, height: size }}
-        whileTap={{ scale: 0.9 }}
-        className={`group relative flex items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ${app.tint}`}
+        whileTap={{ scale: 0.95 }}
+        className={`group relative flex items-center justify-center rounded-2xl bg-base-content text-base-100`}
       >
         <Icon className="size-[45%]" aria-hidden />
         <Tooltip label={app.title} />

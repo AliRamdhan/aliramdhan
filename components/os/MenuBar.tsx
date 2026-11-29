@@ -40,7 +40,7 @@ export function MenuBar() {
       <div className="flex items-center gap-1">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost btn-xs gap-1.5 font-display text-sm font-bold">
-            <span className="size-3 rounded-full bg-gradient-to-br from-primary to-secondary" aria-hidden />
+            <span className="size-3 rounded-full bg-base-content" aria-hidden />
             AliOS
           </div>
           <ul tabIndex={0} className="menu dropdown-content window-panel z-50 mt-2 w-56 rounded-box p-1.5 text-sm shadow-xl">
@@ -76,7 +76,7 @@ export function MenuBar() {
       <div className="flex items-center gap-2 md:gap-3">
         {profile.available ? (
           <span className="hidden items-center gap-1.5 text-xs text-base-content/70 md:flex">
-            <span className="status status-success" /> Open to work
+            <span className="status bg-base-content" /> Open to work
           </span>
         ) : null}
         <div className="[&_.btn]:btn-xs [&_svg]:size-4">

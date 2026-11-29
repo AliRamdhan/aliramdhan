@@ -14,7 +14,7 @@ export function AboutApp() {
   return (
     <div className="space-y-8 p-6 md:p-8">
       <header className="flex flex-wrap items-center gap-5">
-        <div className="flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-secondary font-display text-2xl font-bold text-primary-content shadow-lg shadow-primary/30">
+        <div className="flex size-20 items-center justify-center rounded-3xl bg-base-content font-display text-2xl font-bold text-base-100">
           {initials}
         </div>
         <div className="min-w-0">
@@ -22,8 +22,8 @@ export function AboutApp() {
           <p className="text-base-content/70">{profile.role}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             {profile.available ? (
-              <span className="badge badge-sm gap-1.5 border-success/30 bg-success/10 text-success">
-                <span className="status status-success" /> Open to opportunities
+              <span className="badge badge-sm gap-1.5 border-base-content/20 bg-base-200">
+                <span className="status bg-base-content" /> Open to opportunities
               </span>
             ) : null}
             <span className="badge badge-sm gap-1 border-base-content/10 bg-base-200">

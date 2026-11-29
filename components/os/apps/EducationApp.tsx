@@ -40,7 +40,7 @@ export function EducationApp() {
         <ul className="divide-y divide-base-content/10 rounded-box border border-base-content/10">
           {achievements.map((a) => (
             <li key={a.title} className="flex items-center gap-4 px-5 py-3 text-sm">
-              <LuTrophy className="size-4 shrink-0 text-warning" aria-hidden />
+              <LuTrophy className="size-4 shrink-0 text-base-content/60" aria-hidden />
               <span className="flex-1">{a.title}</span>
               <span className="font-mono text-xs text-base-content/50">{a.year}</span>
             </li>

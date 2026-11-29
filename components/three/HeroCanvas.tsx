@@ -15,9 +15,8 @@ export function HeroCanvas({ forceReduced = false }: { forceReduced?: boolean })
 
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0" aria-hidden>
-      {/* Static glow: visible instantly and while the 3D chunk loads. */}
-      <div className="absolute top-1/2 left-1/2 size-[34rem] -translate-1/2 rounded-full bg-primary/20 blur-[120px]" />
-      <div className="absolute top-[35%] left-[55%] size-[20rem] rounded-full bg-secondary/15 blur-[100px]" />
+      {/* Faint static glow while the 3D chunk loads. */}
+      <div className="absolute top-1/2 left-1/2 size-[26rem] -translate-1/2 rounded-full bg-base-content/[0.04] blur-[100px]" />
       <HeroScene active={inView} reduced={reduced} />
     </div>
   );

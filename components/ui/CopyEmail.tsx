@@ -26,7 +26,7 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <>
       <button type="button" onClick={copy} className="btn btn-ghost glass-panel rounded-full px-6">
-        {copied ? <LuCheck className="size-4 text-success" aria-hidden /> : <LuCopy className="size-4" aria-hidden />}
+        {copied ? <LuCheck className="size-4" aria-hidden /> : <LuCopy className="size-4" aria-hidden />}
         {copied ? "Copied" : "Copy email"}
       </button>
 
@@ -34,10 +34,10 @@ export function CopyEmail({ email }: { email: string }) {
         <AnimatePresence>
           {copied ? (
             <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.95 }}
-              className="alert alert-success shadow-lg"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              className="alert border-base-content/15 bg-base-content text-base-100 shadow-lg"
             >
               <LuCheck className="size-5" aria-hidden />
               <span>Email copied to clipboard</span>

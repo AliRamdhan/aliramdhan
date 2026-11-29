@@ -12,7 +12,7 @@ export function ExperienceApp() {
             <span
               aria-hidden
               className={`absolute top-5 -left-[31px] size-3 rounded-full ring-4 ${
-                i === 0 ? "bg-success ring-success/20" : "bg-gradient-to-br from-primary to-secondary ring-primary/15"
+                i === 0 ? "bg-base-content ring-base-content/20" : "bg-base-300 ring-base-content/10"
               }`}
             />
             <details className="collapse collapse-arrow rounded-box border border-base-content/10 bg-base-200/50" open={i === 0}>
