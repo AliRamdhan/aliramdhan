@@ -72,7 +72,7 @@ export default function CvPage() {
         ))}
       </Section>
 
-      <Section title="Projects">
+      <Section title="Selected Projects">
         {projects.map((p) => (
           <article key={p.title}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">

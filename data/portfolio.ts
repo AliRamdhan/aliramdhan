@@ -85,7 +85,7 @@ export type Project = {
   title: string;
   year: string;
   org: string;
-  kind: "Product" | "Mobile" | "Web" | "Competition";
+  kind: "Product" | "Mobile" | "Web" | "Enterprise" | "Competition";
   summary: string;
   highlights: string[];
   tags: string[];
@@ -94,7 +94,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Renr Omni",
+    title: "Renr AI",
     year: "2025—26",
     org: "PT Renr Teknologi Bangsa",
     kind: "Product",
@@ -110,23 +110,49 @@ export const projects: Project[] = [
     cover: ["oklch(55% 0.25 295)", "oklch(70% 0.15 215)"],
   },
   {
-    title: "Event & HR Platform",
+    title: "Celia AI",
     year: "2026",
     org: "PT Connectied Inovasi Digital",
     kind: "Product",
     summary:
-      "Event tech and internal HRIS: AI omni chat, dynamic WhatsApp RSVP forms, campaign blasts and payroll.",
+      "Event and guest management with an AI agentic flow: omni chat, dynamic WhatsApp RSVP forms and campaign blasts.",
     highlights: [
       "AI agentic flow for omni chat and dynamic WhatsApp RSVP forms that automate guest communication.",
-      "Campaign Blast via Qontak (BSP) and Meta Cloud API: manual & scheduled sends, retries, templates, delivery logs.",
-      "HRIS migrated from Google Sheets to a .NET API with queue, logging and worker-scheduler for accurate payroll.",
-      "Request-metrics middleware to flag N+1 queries and slow requests; duplicate-API-call fix shipped to 65 live sites.",
+      "Campaign Blast via Qontak (BSP) and Meta Cloud API: manual & scheduled sends, retries, templates, delivery logs for 1,000+ guests per campaign.",
+      "Request-metrics middleware to flag N+1 queries and slow requests; duplicate-API-call fix shipped to 65 live event sites.",
     ],
-    tags: ["ASP.NET Core", "React", "Next.js", "Meta Cloud API"],
+    tags: ["React", "Next.js", "AI Agent", "Meta Cloud API"],
     cover: ["oklch(65% 0.2 345)", "oklch(60% 0.22 295)"],
   },
   {
-    title: "Toko Kecil",
+    title: "HRIS & Payroll",
+    year: "2026",
+    org: "PT Connectied Inovasi Digital",
+    kind: "Product",
+    summary: "Internal HRIS built end-to-end, moving HR and payroll off Google Sheets onto a .NET API.",
+    highlights: [
+      "Migrated from Google Sheets to an ASP.NET Core API with queue, logging and worker-scheduler.",
+      "More accurate overtime and payroll calculations.",
+    ],
+    tags: ["ASP.NET Core", "C#", "React", "Background workers"],
+    cover: ["oklch(62% 0.16 230)", "oklch(50% 0.18 270)"],
+  },
+  {
+    title: "Company Profile",
+    year: "2025",
+    org: "Arvindo Indonesia",
+    kind: "Web",
+    summary: "Multilingual, fully responsive company profile website for Arvindo Indonesia.",
+    highlights: [
+      "Responsive UI/UX that presents the company cleanly on any device.",
+      "Multilingual support so the site serves both local and international visitors.",
+      "Kept security and performance up through unit testing, logging and CI/CD.",
+    ],
+    tags: ["Company Profile", "Responsive", "i18n", "CI/CD"],
+    cover: ["oklch(66% 0.16 240)", "oklch(52% 0.2 285)"],
+  },
+  {
+    title: "Toko Kecil AI",
     year: "2025",
     org: "Toko Kecil Project",
     kind: "Product",
@@ -139,7 +165,7 @@ export const projects: Project[] = [
     cover: ["oklch(75% 0.14 180)", "oklch(55% 0.2 280)"],
   },
   {
-    title: "Laduny POS",
+    title: "Realtime POS",
     year: "2025",
     org: "Laduny Computer",
     kind: "Web",
@@ -147,35 +173,38 @@ export const projects: Project[] = [
     highlights: [
       "Modules for products, categories and inventory.",
       "Receipt printing, low-stock notifications and report export.",
+      "Designed for scale alongside cross-functional teams.",
     ],
     tags: ["Full-stack", "Real-time", "Reporting"],
     cover: ["oklch(70% 0.17 85)", "oklch(55% 0.2 30)"],
   },
   {
-    title: "Laundry Lab",
-    year: "2023",
-    org: "Laundry Lab",
-    kind: "Mobile",
-    summary: "Mobile laundry platform with real-time order scheduling, tracking and management.",
+    title: "Internal System",
+    year: "2024—25",
+    org: "FPT Software",
+    kind: "Enterprise",
+    summary: "Java enterprise system for the oil & gas domain, rolled out across regional offices.",
     highlights: [
-      "Flutter app shipped to Google Play and the App Store.",
-      "NestJS APIs for payments, order handling and push notifications.",
+      "Deployed to multiple regional offices (Sumatra, Papua, Jakarta and more) with smooth integration.",
+      "Designed scalable systems with cross-functional teams.",
+      "Maintained security and performance through unit testing, logging and CI/CD.",
     ],
-    tags: ["Flutter", "NestJS", "Payments"],
-    cover: ["oklch(60% 0.15 200)", "oklch(45% 0.12 260)"],
+    tags: ["Java", "Spring Boot", "CI/CD"],
+    cover: ["oklch(58% 0.18 25)", "oklch(45% 0.14 260)"],
   },
   {
-    title: "Poscare",
+    title: "Release Notes",
     year: "2023",
-    org: "Poscare",
-    kind: "Web",
-    summary: "Posyandu health app for pregnancy monitoring, growth tracking and visit scheduling.",
+    org: "BetrBeta — Singapore",
+    kind: "Product",
+    summary: "Release notes manager that helps product teams publish updates and keep users informed of what's new.",
     highlights: [
-      "Cut manual data processing by roughly 30–40% for faster, more accurate services.",
-      "Built with local healthcare workers to fit real field workflows.",
+      "Built responsive React.js UIs for writing, managing and publishing release updates.",
+      "Refactored the legacy codebase, improving performance and load speed by roughly 10–20%.",
+      "Improved state and data handling for a more maintainable, scalable front end.",
     ],
-    tags: ["Health", "Full-stack", "UX research"],
-    cover: ["oklch(72% 0.15 150)", "oklch(55% 0.13 200)"],
+    tags: ["React", "JavaScript", "SaaS", "Refactoring"],
+    cover: ["oklch(70% 0.18 320)", "oklch(55% 0.2 265)"],
   },
   {
     title: "Tanggap Lab",
@@ -188,16 +217,6 @@ export const projects: Project[] = [
     ],
     tags: ["React", "MongoDB", "JavaScript"],
     cover: ["oklch(68% 0.2 25)", "oklch(55% 0.22 330)"],
-  },
-  {
-    title: "AKAB V 2023",
-    year: "2022",
-    org: "MAN Insan Cendekia Pekalongan",
-    kind: "Web",
-    summary: "Promotional website for a school-hosted event: details, schedules and participants.",
-    highlights: ["Clean, responsive UI so the public could find everything on any device."],
-    tags: ["Web", "Responsive", "UI/UX"],
-    cover: ["oklch(62% 0.18 260)", "oklch(75% 0.12 200)"],
   },
 ];
 
