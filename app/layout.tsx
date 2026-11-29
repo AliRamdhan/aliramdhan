@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   creator: "Farhan Ali Ramadhan",
   icons: {
     icon: [
-      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon/favicon-32x32.png?1", sizes: "32x32", type: "image/png" },
+      { url: "/favicon/favicon-16x16.png?1", sizes: "16x16", type: "image/png" },
     ],
-    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/favicon/apple-touch-icon.png?1", sizes: "180x180", type: "image/png" }],
   },
-  manifest: "/favicon/site.webmanifest",
+  manifest: "/favicon/site.webmanifest?1",
   openGraph: {
     type: "website",
     siteName: "Farhan Ali Ramadhan",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "/favicon/og-image.png",
+        url: "/favicon/og-image.png?1",
         width: 400,
         height: 400,
         alt: "Farhan Ali Ramadhan logo",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/favicon/og-image.png"],
+    images: ["/favicon/og-image.png?1"],
   },
 };
 
