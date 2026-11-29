@@ -4,11 +4,9 @@
   themes: false;
 }
 
-/* Dark "cosmic" theme (default) — monochrome */
+/* Dark "cosmic" theme — monochrome */
 @plugin "daisyui/theme" {
   name: "cosmic";
-  default: true;
-  prefersdark: true;
   color-scheme: dark;
   --color-base-100: oklch(12% 0 0);
   --color-base-200: oklch(16% 0 0);
@@ -40,9 +38,10 @@
   --noise: 0;
 }
 
-/* Light "nebula" theme — monochrome */
+/* Light "nebula" theme (default) — monochrome */
 @plugin "daisyui/theme" {
   name: "nebula";
+  default: true;
   color-scheme: light;
   --color-base-100: oklch(99% 0 0);
   --color-base-200: oklch(96% 0 0);

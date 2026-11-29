@@ -12,9 +12,10 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
+// Light is the default; dark only when explicitly chosen.
 const getTheme = (): ThemeName =>
-  document.documentElement.getAttribute("data-theme") === LIGHT_THEME ? LIGHT_THEME : DARK_THEME;
-const getServerTheme = (): ThemeName => DARK_THEME;
+  document.documentElement.getAttribute("data-theme") === DARK_THEME ? DARK_THEME : LIGHT_THEME;
+const getServerTheme = (): ThemeName => LIGHT_THEME;
 
 /** Current daisyUI theme, kept in sync with <html data-theme>. */
 export function useTheme(): ThemeName {
