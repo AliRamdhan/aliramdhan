@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Providers } from "@/components/Providers";
-import { site } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,24 +18,53 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+const TITLE = "Farhan Ali Ramadhan — Full-stack Software Engineer";
+const DESCRIPTION =
+  "Full-stack Software Engineer in Jakarta with 3+ years shipping production web platforms in B2B SaaS, HRIS and event tech.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
+  metadataBase: new URL("https://aliramdhan.github.io"),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: "Farhan Ali Ramadhan",
+  authors: [{ name: "Farhan Ali Ramadhan", url: "https://aliramdhan.github.io" }],
+  creator: "Farhan Ali Ramadhan",
+  icons: {
+    icon: [
+      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/favicon/site.webmanifest",
   openGraph: {
     type: "website",
-    url: site.url,
-    title: site.title,
-    description: site.description,
+    siteName: "Farhan Ali Ramadhan",
+    url: "https://aliramdhan.github.io",
+    locale: "en_US",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/favicon/og-image.png",
+        width: 400,
+        height: 400,
+        alt: "Farhan Ali Ramadhan logo",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/favicon/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
     { media: "(prefers-color-scheme: light)", color: "#fcfcfc" },
