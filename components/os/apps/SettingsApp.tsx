@@ -37,7 +37,7 @@ function Segmented<T extends string>({
 
 export function SettingsApp() {
   const theme = useTheme();
-  const { settings, updateSettings, closeAll } = useOS();
+  const { settings, updateSettings, closeAll, resetWindowSizes } = useOS();
 
   function replayBoot() {
     try {
@@ -83,6 +83,9 @@ export function SettingsApp() {
       <section className="flex flex-wrap gap-2">
         <button type="button" onClick={closeAll} className="btn btn-ghost btn-sm rounded-full border-base-content/15">
           Close all windows
+        </button>
+        <button type="button" onClick={resetWindowSizes} className="btn btn-ghost btn-sm rounded-full border-base-content/15">
+          Reset window sizes
         </button>
         <button type="button" onClick={replayBoot} className="btn btn-ghost btn-sm rounded-full border-base-content/15">
           Replay boot screen

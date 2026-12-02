@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useReducer, useState } from "react";
+import { clearWindowSizes } from "./window-geometry";
 
 export type AppId = "about" | "projects" | "experience" | "stack" | "education" | "contact" | "settings";
 
@@ -55,6 +56,9 @@ type OSContextValue = {
   updateSettings: (patch: Partial<Settings>) => void;
   booted: boolean;
   setBooted: (booted: boolean) => void;
+  /** Bumped when saved window sizes are reset; open windows re-place themselves. */
+  layoutEpoch: number;
+  resetWindowSizes: () => void;
 };
 
 const OSContext = createContext<OSContextValue | null>(null);
@@ -63,6 +67,7 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, { windows: [], z: 10 });
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [booted, setBooted] = useState(false);
+  const [layoutEpoch, setLayoutEpoch] = useState(0);
 
   // Load saved settings after hydration.
   useEffect(() => {
@@ -103,8 +108,13 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
       updateSettings,
       booted,
       setBooted,
+      layoutEpoch,
+      resetWindowSizes: () => {
+        clearWindowSizes();
+        setLayoutEpoch((n) => n + 1);
+      },
     };
-  }, [state.windows, settings, updateSettings, booted]);
+  }, [state.windows, settings, updateSettings, booted, layoutEpoch]);
 
   return <OSContext value={value}>{children}</OSContext>;
 }
